@@ -126,7 +126,7 @@
       if ('scrollBehavior' in document.documentElement.style) {
         window.scrollTo({
           top: pos,
-          behavior: 'smooth'
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
         })
         return
       }

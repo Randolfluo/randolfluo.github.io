@@ -1,0 +1,80 @@
+/* ==========================================================================
+   首页动效层（home-motion.css）
+   只作用于 type-paper-home 首页，视觉基调沿用 paper-notes.css / paper-home.css。
+   只动 transform / opacity，不重设主题已写的字体、行高、颜色。
+   默认全部可见：隐藏与动画只在 html.motion-ready 下生效；无 JS 或
+   prefers-reduced-motion: reduce 时只剩静态版式。
+   ========================================================================== */
+
+/* 首页动效颜色变量：荧光笔与时间轴 */
+#body-wrap.type-paper-home {
+  --home-motion-marker: rgb(214 164 108 / 45%);
+  --home-motion-timeline: #d6a46c;
+}
+
+html[data-theme='dark'] #body-wrap.type-paper-home {
+  --home-motion-marker: rgb(234 178 126 / 34%);
+}
+
+/* --------------------------------------------------------------------------
+   学习经历「记录」：竖线从顶部向下生长，两条经历按条目先后淡入。
+   沿用主题线色，只补变换原点；不给 .home-education-item 加 overflow:hidden
+   （时间轴圆点在 left:-29px，会被裁掉）。
+   -------------------------------------------------------------------------- */
+.paper-site.type-paper-home #article-container .home-education::before {
+  background: var(--home-motion-timeline);
+  transform-origin: center top;
+}
+
+/* 有 JS 时，未揭示前保持隐藏，避免「全长竖线闪一下再从头生长」 */
+html.motion-ready .paper-site.type-paper-home #article-container .home-section:not(.is-in) .home-education::before {
+  transform: scaleY(0);
+}
+
+html.motion-ready .paper-site.type-paper-home #article-container .home-section:not(.is-in) .home-education-time,
+html.motion-ready .paper-site.type-paper-home #article-container .home-section:not(.is-in) .home-education-school {
+  opacity: 0;
+}
+
+html.motion-ready .paper-site.type-paper-home #article-container .home-section.is-in .home-education::before {
+  animation: home-motion-timeline-grow .42s cubic-bezier(.28, .24, .72, .8) both;
+}
+
+html.motion-ready .paper-site.type-paper-home #article-container .home-section.is-in .home-education-time,
+html.motion-ready .paper-site.type-paper-home #article-container .home-section.is-in .home-education-school {
+  animation: home-motion-meta-in .2s ease-out both;
+}
+
+html.motion-ready .paper-site.type-paper-home #article-container .home-section.is-in .home-education-item:nth-child(1) .home-education-time,
+html.motion-ready .paper-site.type-paper-home #article-container .home-section.is-in .home-education-item:nth-child(1) .home-education-school {
+  animation-delay: .07s;
+}
+
+html.motion-ready .paper-site.type-paper-home #article-container .home-section.is-in .home-education-item:nth-child(2) .home-education-time,
+html.motion-ready .paper-site.type-paper-home #article-container .home-section.is-in .home-education-item:nth-child(2) .home-education-school {
+  animation-delay: .19s;
+}
+
+@keyframes home-motion-timeline-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes home-motion-meta-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   减少动态效果：内容全部可见、不做动画。放在最后覆盖上面的隐藏态，
+   运行中切换系统偏好也不会让内容卡在隐藏状态。
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready .paper-site.type-paper-home #article-container .home-education::before,
+  html.motion-ready .paper-site.type-paper-home #article-container .home-education-time,
+  html.motion-ready .paper-site.type-paper-home #article-container .home-education-school {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

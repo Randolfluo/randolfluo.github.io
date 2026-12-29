@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Randolfluo&apos;s blog</title>
+  <subtitle>今日事，今日毕</subtitle>
+  <link rel="self" href="https://randolfluo.top/atom.xml"/>
+  <link rel="alternate" href="https://randolfluo.top/"/>
+  <updated>2026-09-15T00:00:00.000Z</updated>
+  <id>https://randolfluo.top/</id>
+  <author><name>Randolf luo</name></author>
+  <entry>
+    <title>基于 Vue 的音乐播放器设计</title>
+    <link rel="alternate" href="https://randolfluo.top/2026/08/21/Project/MusicPlayer/%E5%9F%BA%E4%BA%8EVue%E7%9A%84%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1/"/>
+    <id>https://randolfluo.top/2026/08/21/Project/MusicPlayer/%E5%9F%BA%E4%BA%8EVue%E7%9A%84%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1/</id>
+    <updated>2026-08-21T00:00:00.000Z</updated>
+    <published>2026-08-21T12:00:00.000Z</published>
+    <summary type="html">介绍基于Vue的音乐播放器毕业设计</summary>
+  </entry>
+  <entry>
+    <title>深度学习基本概念</title>
+    <link rel="alternate" href="https://randolfluo.top/2026/06/25/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/"/>
+    <id>https://randolfluo.top/2026/06/25/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/</id>
+    <updated>2026-09-15T00:00:00.000Z</updated>
+    <published>2026-06-25T09:35:00.000Z</published>
+    <summary type="html">梳理神经网络训练与反向传播基础</summary>
+  </entry>
+  <entry>
+    <title>考研经验分享：383分上岸心得</title>
+    <link rel="alternate" href="https://randolfluo.top/2026/05/19/record/%E8%80%83%E7%A0%94%E7%BB%8F%E9%AA%8C/"/>
+    <id>https://randolfluo.top/2026/05/19/record/%E8%80%83%E7%A0%94%E7%BB%8F%E9%AA%8C/</id>
+    <updated>2026-05-18T16:00:00.000Z</updated>
+    <published>2026-05-18T16:00:00.000Z</published>
+    <summary type="html">record by randolfluo</summary>
+  </entry>
+  <entry>
+    <title>基于“图”的算法训练</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/08/19/22408/408%E7%AE%97%E6%B3%95/%E5%9F%BA%E4%BA%8E%E2%80%9C%E5%9B%BE%E2%80%9D%E7%9A%84%E7%AE%97%E6%B3%95%E8%AE%AD%E7%BB%83/"/>
+    <id>https://randolfluo.top/2025/08/19/22408/408%E7%AE%97%E6%B3%95/%E5%9F%BA%E4%BA%8E%E2%80%9C%E5%9B%BE%E2%80%9D%E7%9A%84%E7%AE%97%E6%B3%95%E8%AE%AD%E7%BB%83/</id>
+    <updated>2025-08-18T16:00:00.000Z</updated>
+    <published>2025-08-18T16:00:00.000Z</published>
+    <summary type="html">408算法题</summary>
+  </entry>
+  <entry>
+    <title>基于“树和二叉树”的算法训练</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/08/19/22408/408%E7%AE%97%E6%B3%95/%E5%9F%BA%E4%BA%8E%E2%80%9C%E6%A0%91%E5%92%8C%E4%BA%8C%E5%8F%89%E6%A0%91%E2%80%9D%E7%9A%84%E7%AE%97%E6%B3%95%E8%AE%AD%E7%BB%83/"/>
+    <id>https://randolfluo.top/2025/08/19/22408/408%E7%AE%97%E6%B3%95/%E5%9F%BA%E4%BA%8E%E2%80%9C%E6%A0%91%E5%92%8C%E4%BA%8C%E5%8F%89%E6%A0%91%E2%80%9D%E7%9A%84%E7%AE%97%E6%B3%95%E8%AE%AD%E7%BB%83/</id>
+    <updated>2025-08-18T16:00:00.000Z</updated>
+    <published>2025-08-18T16:00:00.000Z</published>
+    <summary type="html">408算法题</summary>
+  </entry>
+  <entry>
+    <title>基于“链表”的算法训练</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/08/06/22408/408%E7%AE%97%E6%B3%95/%E5%9F%BA%E4%BA%8E%E2%80%9C%E9%93%BE%E8%A1%A8%E2%80%9D%E7%9A%84%E7%AE%97%E6%B3%95%E8%AE%AD%E7%BB%83/"/>
+    <id>https://randolfluo.top/2025/08/06/22408/408%E7%AE%97%E6%B3%95/%E5%9F%BA%E4%BA%8E%E2%80%9C%E9%93%BE%E8%A1%A8%E2%80%9D%E7%9A%84%E7%AE%97%E6%B3%95%E8%AE%AD%E7%BB%83/</id>
+    <updated>2025-08-05T16:00:00.000Z</updated>
+    <published>2025-08-05T16:00:00.000Z</published>
+    <summary type="html">408算法题</summary>
+  </entry>
+  <entry>
+    <title>基于“顺序表”的算法训练</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/08/06/22408/408%E7%AE%97%E6%B3%95/%E5%9F%BA%E4%BA%8E%E2%80%9C%E9%A1%BA%E5%BA%8F%E8%A1%A8%E2%80%9D%E7%9A%84%E7%AE%97%E6%B3%95%E8%AE%AD%E7%BB%83/"/>
+    <id>https://randolfluo.top/2025/08/06/22408/408%E7%AE%97%E6%B3%95/%E5%9F%BA%E4%BA%8E%E2%80%9C%E9%A1%BA%E5%BA%8F%E8%A1%A8%E2%80%9D%E7%9A%84%E7%AE%97%E6%B3%95%E8%AE%AD%E7%BB%83/</id>
+    <updated>2025-08-05T16:00:00.000Z</updated>
+    <published>2025-08-05T16:00:00.000Z</published>
+    <summary type="html">408算法题</summary>
+  </entry>
+  <entry>
+    <title>记：2025-6</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/06/26/record/%E8%AE%B0%EF%BC%9A2025-6/"/>
+    <id>https://randolfluo.top/2025/06/26/record/%E8%AE%B0%EF%BC%9A2025-6/</id>
+    <updated>2025-06-25T16:00:00.000Z</updated>
+    <published>2025-06-25T16:00:00.000Z</published>
+    <summary type="html">记：2025-6</summary>
+  </entry>
+  <entry>
+    <title>记：2025-5</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/06/01/record/%E8%AE%B0%EF%BC%9A2025-5/"/>
+    <id>https://randolfluo.top/2025/06/01/record/%E8%AE%B0%EF%BC%9A2025-5/</id>
+    <updated>2025-05-31T16:00:00.000Z</updated>
+    <published>2025-05-31T16:00:00.000Z</published>
+    <summary type="html">记：2025-5</summary>
+  </entry>
+  <entry>
+    <title>记：2025-4</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/04/30/record/%E8%AE%B0%EF%BC%9A2025-4/"/>
+    <id>https://randolfluo.top/2025/04/30/record/%E8%AE%B0%EF%BC%9A2025-4/</id>
+    <updated>2025-04-29T16:00:00.000Z</updated>
+    <published>2025-04-29T16:00:00.000Z</published>
+    <summary type="html">记：2025-4</summary>
+  </entry>
+  <entry>
+    <title>The 18th Zhejiang Provincial Collegiate Programming Contest</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/04/18/%E7%AE%97%E6%B3%95/%E9%A2%98%E8%A7%A3/The%2018th%20Zhejiang%20Provincial%20Collegiate%20Programming%20Contest/"/>
+    <id>https://randolfluo.top/2025/04/18/%E7%AE%97%E6%B3%95/%E9%A2%98%E8%A7%A3/The%2018th%20Zhejiang%20Provincial%20Collegiate%20Programming%20Contest/</id>
+    <updated>2025-04-17T16:00:00.000Z</updated>
+    <published>2025-04-17T16:00:00.000Z</published>
+    <summary type="html">The 18th Zhejiang Provincial Collegiate Programming Contest</summary>
+  </entry>
+  <entry>
+    <title>线段树与树状数组</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/04/13/%E7%AE%97%E6%B3%95/acwing/%E7%BA%BF%E6%AE%B5%E6%A0%91%E4%B8%8E%E6%A0%91%E7%8A%B6%E6%95%B0%E7%BB%84/"/>
+    <id>https://randolfluo.top/2025/04/13/%E7%AE%97%E6%B3%95/acwing/%E7%BA%BF%E6%AE%B5%E6%A0%91%E4%B8%8E%E6%A0%91%E7%8A%B6%E6%95%B0%E7%BB%84/</id>
+    <updated>2025-04-12T16:00:00.000Z</updated>
+    <published>2025-04-13T09:42:00.000Z</published>
+    <summary type="html">线段树与树状数组</summary>
+  </entry>
+  <entry>
+    <title>15届省赛pythonB组</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/04/10/%E7%AE%97%E6%B3%95/BlueBridge/15%E5%B1%8A%E7%9C%81%E8%B5%9BB%E7%BB%84/"/>
+    <id>https://randolfluo.top/2025/04/10/%E7%AE%97%E6%B3%95/BlueBridge/15%E5%B1%8A%E7%9C%81%E8%B5%9BB%E7%BB%84/</id>
+    <updated>2025-04-10T16:00:00.000Z</updated>
+    <published>2025-04-09T16:00:00.000Z</published>
+    <summary type="html">蓝桥杯</summary>
+  </entry>
+  <entry>
+    <title>14届省赛pythonB组</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/04/09/%E7%AE%97%E6%B3%95/BlueBridge/14%E5%B1%8A%E7%9C%81%E8%B5%9BB%E7%BB%84/"/>
+    <id>https://randolfluo.top/2025/04/09/%E7%AE%97%E6%B3%95/BlueBridge/14%E5%B1%8A%E7%9C%81%E8%B5%9BB%E7%BB%84/</id>
+    <updated>2025-04-10T16:00:00.000Z</updated>
+    <published>2025-04-08T16:00:00.000Z</published>
+    <summary type="html">蓝桥杯</summary>
+  </entry>
+  <entry>
+    <title>13届省赛pythonB组</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/04/07/%E7%AE%97%E6%B3%95/BlueBridge/13%E5%B1%8A%E7%9C%81%E8%B5%9BB%E7%BB%84/"/>
+    <id>https://randolfluo.top/2025/04/07/%E7%AE%97%E6%B3%95/BlueBridge/13%E5%B1%8A%E7%9C%81%E8%B5%9BB%E7%BB%84/</id>
+    <updated>2025-04-10T16:00:00.000Z</updated>
+    <published>2025-04-06T16:00:00.000Z</published>
+    <summary type="html">蓝桥杯</summary>
+  </entry>
+  <entry>
+    <title>2025_4_6 省赛集训3</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/04/06/%E7%AE%97%E6%B3%95/%E6%A0%A1%E8%B5%9B/2025_4_5/"/>
+    <id>https://randolfluo.top/2025/04/06/%E7%AE%97%E6%B3%95/%E6%A0%A1%E8%B5%9B/2025_4_5/</id>
+    <updated>2025-04-05T16:00:00.000Z</updated>
+    <published>2025-04-05T16:00:00.000Z</published>
+    <summary type="html">省赛集训</summary>
+  </entry>
+  <entry>
+    <title>2025_4_6 省赛集训4</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/04/06/%E7%AE%97%E6%B3%95/%E6%A0%A1%E8%B5%9B/2025_4_6/"/>
+    <id>https://randolfluo.top/2025/04/06/%E7%AE%97%E6%B3%95/%E6%A0%A1%E8%B5%9B/2025_4_6/</id>
+    <updated>2025-04-06T16:00:00.000Z</updated>
+    <published>2025-04-05T16:00:00.000Z</published>
+    <summary type="html">省赛集训</summary>
+  </entry>
+  <entry>
+    <title>The 19th Zhejiang Provincial Collegiate Programming Contest</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/04/03/%E7%AE%97%E6%B3%95/%E9%A2%98%E8%A7%A3/The%2019th%20Zhejiang%20Provincial%20Collegiate%20Programming%20Contest/"/>
+    <id>https://randolfluo.top/2025/04/03/%E7%AE%97%E6%B3%95/%E9%A2%98%E8%A7%A3/The%2019th%20Zhejiang%20Provincial%20Collegiate%20Programming%20Contest/</id>
+    <updated>2025-04-02T16:00:00.000Z</updated>
+    <published>2025-04-02T16:00:00.000Z</published>
+    <summary type="html">The 19th Zhejiang Provincial Collegiate Programming Contest</summary>
+  </entry>
+  <entry>
+    <title>蓝桥杯</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/04/01/%E7%AE%97%E6%B3%95/BlueBridge/template/"/>
+    <id>https://randolfluo.top/2025/04/01/%E7%AE%97%E6%B3%95/BlueBridge/template/</id>
+    <updated>2025-04-10T16:00:00.000Z</updated>
+    <published>2025-03-31T16:00:00.000Z</published>
+    <summary type="html">蓝桥杯</summary>
+  </entry>
+  <entry>
+    <title>记：2025-3</title>
+    <link rel="alternate" href="https://randolfluo.top/2025/03/31/record/%E8%AE%B0%EF%BC%9A2025-3/"/>
+    <id>https://randolfluo.top/2025/03/31/record/%E8%AE%B0%EF%BC%9A2025-3/</id>
+    <updated>2025-03-30T16:00:00.000Z</updated>
+    <published>2025-03-30T16:00:00.000Z</published>
+    <summary type="html">记：2025-3</summary>
+  </entry>
+</feed>

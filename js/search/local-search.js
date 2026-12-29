@@ -90,14 +90,15 @@ class LocalSearch {
 
   // Highlight title and content
   highlightKeyword (val, slice) {
+    const escape = text => text.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]))
     let result = ''
     let index = slice.start
     for (const { position, length } of slice.hits) {
-      result += val.substring(index, position)
+      result += escape(val.substring(index, position))
       index = position + length
-      result += `<mark class="search-keyword">${val.substr(position, length)}</mark>`
+      result += `<mark class="search-keyword">${escape(val.substr(position, length))}</mark>`
     }
-    result += val.substring(index, slice.end)
+    result += escape(val.substring(index, slice.end))
     return result
   }
 
@@ -152,14 +153,15 @@ class LocalSearch {
       if (slicesOfTitle.length !== 0) {
         resultItem += `<li class="local-search-hit-item"><a href="${url.href}"><span class="search-result-title">${this.highlightKeyword(title, slicesOfTitle[0])}</span>`
       } else {
-        resultItem += `<li class="local-search-hit-item"><a href="${url.href}"><span class="search-result-title">${title}</span>`
+        const safeTitle = this.highlightKeyword(title, { start: 0, end: title.length, hits: [] })
+        resultItem += `<li class="local-search-hit-item"><a href="${url.href}"><span class="search-result-title">${safeTitle}</span>`
       }
 
       slicesOfContent.forEach(slice => {
-        resultItem += `<p class="search-result">${this.highlightKeyword(content, slice)}...</p></a>`
+        resultItem += `<p class="search-result">${this.highlightKeyword(content, slice)}...</p>`
       })
 
-      resultItem += '</li>'
+      resultItem += '</a></li>'
       resultItems.push({
         item: resultItem,
         id: resultItems.length,
@@ -171,29 +173,43 @@ class LocalSearch {
   }
 
   fetchData () {
-    const isXml = !this.path.endsWith('json')
-    fetch(this.path)
-      .then(response => response.text())
-      .then(res => {
-        // Get the contents from search data
-        this.isfetched = true
-        this.datas = isXml
-          ? [...new DOMParser().parseFromString(res, 'text/xml').querySelectorAll('entry')].map(element => ({
-              title: element.querySelector('title').textContent,
-              content: element.querySelector('content').textContent,
-              url: element.querySelector('url').textContent
-            }))
-          : JSON.parse(res)
-        // Only match articles with non-empty titles
-        this.datas = this.datas.filter(data => data.title).map(data => {
-          data.title = data.title.trim()
-          data.content = data.content ? data.content.trim().replace(/<[^>]+>/g, '') : ''
-          data.url = decodeURIComponent(data.url).replace(/\/{2,}/g, '/')
-          return data
-        })
-        // Remove loading animation
-        window.dispatchEvent(new Event('search:loaded'))
+    if (this.isfetched) return Promise.resolve(this.datas)
+    if (this.fetchPromise) return this.fetchPromise
+    const controller = new AbortController()
+    const timer = window.setTimeout(() => controller.abort(), 12000)
+    this.fetchPromise = fetch(this.path, { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error('Search index unavailable')
+        return response.text()
       })
+      .then(text => {
+        let data
+        if (this.path.endsWith('json')) {
+          data = JSON.parse(text)
+          if (!Array.isArray(data)) throw new Error('Invalid search index')
+        } else {
+          const xml = new DOMParser().parseFromString(text, 'text/xml')
+          if (xml.querySelector('parsererror')) throw new Error('Invalid search index')
+          data = [...xml.querySelectorAll('entry')].map(entry => ({
+            title: entry.querySelector('title')?.textContent || '',
+            content: entry.querySelector('content')?.textContent || '',
+            url: entry.querySelector('url')?.textContent || ''
+          }))
+        }
+        this.datas = data.filter(entry => entry.title && entry.url).map(entry => ({
+          title: String(entry.title).trim(),
+          content: new DOMParser().parseFromString(String(entry.content || ''), 'text/html').body.textContent.trim(),
+          // The site's configured canonical domain may differ from the current preview host.
+          url: new URL(entry.url, location.origin).pathname
+        }))
+        this.isfetched = true
+        return this.datas
+      })
+      .finally(() => {
+        window.clearTimeout(timer)
+        this.fetchPromise = null
+      })
+    return this.fetchPromise
   }
 
   // Highlight by wrapping node in mark elements with the given class name
@@ -234,127 +250,98 @@ class LocalSearch {
   }
 }
 
-window.addEventListener('load', () => {
-// Search
-  const { path, top_n_per_article, unescape, languages } = GLOBAL_CONFIG.localSearch
-  const localSearch = new LocalSearch({
-    path,
-    top_n_per_article,
-    unescape
-  })
-
+document.addEventListener('DOMContentLoaded', () => {
+  const config = GLOBAL_CONFIG.localSearch
+  if (!config) return
+  const localSearch = new LocalSearch(config)
   const input = document.querySelector('#local-search-input input')
-  const statsItem = document.getElementById('local-search-stats-wrap')
-  const $loadingStatus = document.getElementById('loading-status')
-  const isXml = !path.endsWith('json')
+  const stats = document.getElementById('local-search-stats-wrap')
+  const results = document.getElementById('local-search-results')
+  const loading = document.getElementById('loading-database')
+  const status = document.getElementById('paper-search-status')
+  const retry = document.getElementById('paper-search-retry')
+  const mask = document.getElementById('search-mask')
+  const dialog = document.querySelector('#local-search .search-dialog')
+  const closeButton = dialog.querySelector('.search-close-button')
+  let opened = false
+  let returnFocus
 
-  const inputEventFunction = () => {
+  const renderResults = () => {
     if (!localSearch.isfetched) return
-    let searchText = input.value.trim().toLowerCase()
-    isXml && (searchText = searchText.replace(/</g, '&lt;').replace(/>/g, '&gt;'))
-    if (searchText !== '') $loadingStatus.innerHTML = '<i class="fas fa-spinner fa-pulse"></i>'
-    const keywords = searchText.split(/[-\s]+/)
-    const container = document.getElementById('local-search-results')
-    let resultItems = []
-    if (searchText.length > 0) {
-    // Perform local searching
-      resultItems = localSearch.getResultItems(keywords)
+    const query = input.value.trim().toLowerCase()
+    results.textContent = ''
+    stats.textContent = ''
+    if (!query) { status.textContent = '输入关键词，搜索全部文章。'; return }
+    const keywords = query.split(/[-\s]+/).filter(Boolean)
+    const items = localSearch.getResultItems(keywords)
+    items.sort((a, b) => b.includedCount - a.includedCount || b.hitCount - a.hitCount || b.id - a.id)
+    if (!items.length) {
+      status.textContent = `没有找到与“${input.value.trim()}”相关的文章。`
+      return
     }
-    if (keywords.length === 1 && keywords[0] === '') {
-      container.textContent = ''
-      statsItem.textContent = ''
-    } else if (resultItems.length === 0) {
-      container.textContent = ''
-      const statsDiv = document.createElement('div')
-      statsDiv.className = 'search-result-stats'
-      statsDiv.textContent = languages.hits_empty.replace(/\$\{query}/, searchText)
-      statsItem.innerHTML = statsDiv.outerHTML
-    } else {
-      resultItems.sort((left, right) => {
-        if (left.includedCount !== right.includedCount) {
-          return right.includedCount - left.includedCount
-        } else if (left.hitCount !== right.hitCount) {
-          return right.hitCount - left.hitCount
-        }
-        return right.id - left.id
-      })
-
-      const stats = languages.hits_stats.replace(/\$\{hits}/, resultItems.length)
-
-      container.innerHTML = `<ol class="search-result-list">${resultItems.map(result => result.item).join('')}</ol>`
-      statsItem.innerHTML = `<hr><div class="search-result-stats">${stats}</div>`
-      window.pjax && window.pjax.refresh(container)
-    }
-
-    $loadingStatus.textContent = ''
+    status.textContent = `找到 ${items.length} 篇文章`
+    results.innerHTML = `<ol class="search-result-list">${items.map(item => item.item).join('')}</ol>`
+    window.pjax?.refresh(results)
   }
-
-  let loadFlag = false
-  const $searchMask = document.getElementById('search-mask')
-  const $searchDialog = document.querySelector('#local-search .search-dialog')
-
-  // fix safari
-  const fixSafariHeight = () => {
-    if (window.innerWidth < 768) {
-      $searchDialog.style.setProperty('--search-height', window.innerHeight + 'px')
+  const loadIndex = async () => {
+    loading.hidden = false
+    retry.hidden = true
+    status.textContent = '正在加载全部文章，请稍候…'
+    try {
+      await localSearch.fetchData()
+      renderResults()
+    } catch {
+      status.textContent = '文章索引加载失败，请检查网络后重试。'
+      retry.hidden = false
+    } finally {
+      loading.hidden = true
     }
   }
-
-  const openSearch = () => {
-    btf.overflowPaddingR.add()
-    btf.animateIn($searchMask, 'to_show 0.5s')
-    btf.animateIn($searchDialog, 'titleScale 0.5s')
-    setTimeout(() => { input.focus() }, 300)
-    if (!loadFlag) {
-      !localSearch.isfetched && localSearch.fetchData()
-      input.addEventListener('input', inputEventFunction)
-      loadFlag = true
-    }
-    // shortcut: ESC
-    document.addEventListener('keydown', function f (event) {
-      if (event.code === 'Escape') {
-        closeSearch()
-        document.removeEventListener('keydown', f)
-      }
-    })
-
-    fixSafariHeight()
-    window.addEventListener('resize', fixSafariHeight)
-  }
-
   const closeSearch = () => {
+    if (!opened) return
+    opened = false
+    dialog.style.display = 'none'
+    mask.style.display = 'none'
+    document.getElementById('body-wrap').inert = false
     btf.overflowPaddingR.remove()
-    btf.animateOut($searchDialog, 'search_close .5s')
-    btf.animateOut($searchMask, 'to_hide 0.5s')
-    window.removeEventListener('resize', fixSafariHeight)
+    if (returnFocus?.isConnected) returnFocus.focus()
   }
-
-  const searchClickFn = () => {
-    btf.addEventListenerPjax(document.querySelector('#search-button > .search'), 'click', openSearch)
-  }
-
-  const searchFnOnce = () => {
-    document.querySelector('#local-search .search-close-button').addEventListener('click', closeSearch)
-    $searchMask.addEventListener('click', closeSearch)
-    if (GLOBAL_CONFIG.localSearch.preload) {
-      localSearch.fetchData()
+  const openSearch = (query = '', trigger = document.activeElement) => {
+    if (!opened) {
+      returnFocus = trigger
+      opened = true
+      btf.overflowPaddingR.add()
+      document.getElementById('body-wrap').inert = true
+      dialog.style.display = 'block'
+      mask.style.display = 'block'
     }
-    localSearch.highlightSearchWords(document.getElementById('article-container'))
+    input.value = query
+    dialog.style.setProperty('--search-height', `${window.innerHeight}px`)
+    input.focus()
+    if (localSearch.isfetched) renderResults()
+    else loadIndex()
   }
-
-  window.addEventListener('search:loaded', () => {
-    const $loadDataItem = document.getElementById('loading-database')
-    $loadDataItem.nextElementSibling.style.display = 'block'
-    $loadDataItem.remove()
+  window.paperSearch = { open: openSearch, close: closeSearch }
+  input.addEventListener('input', renderResults)
+  retry.addEventListener('click', loadIndex)
+  closeButton.addEventListener('click', closeSearch)
+  mask.addEventListener('click', closeSearch)
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { event.preventDefault(); closeSearch() }
+    if (event.key === 'Tab') {
+      const items = [...dialog.querySelectorAll('button, input, a')].filter(item => !item.hidden && item.getClientRects().length)
+      const first = items[0], last = items[items.length - 1]
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+    }
   })
-
-  searchClickFn()
-  searchFnOnce()
-
-  // pjax
-  window.addEventListener('pjax:complete', () => {
-    !btf.isHidden($searchMask) && closeSearch()
-    localSearch.highlightSearchWords(document.getElementById('article-container'))
-    searchClickFn()
-  })
+  const bindSearch = () => {
+    const button = document.querySelector('#search-button > .search')
+    if (button) btf.addEventListenerPjax(button, 'click', event => openSearch('', event.currentTarget))
+  }
+  bindSearch()
+  localSearch.highlightSearchWords(document.getElementById('article-container'))
+  window.addEventListener('resize', () => dialog.style.setProperty('--search-height', `${window.innerHeight}px`))
+  window.addEventListener('pjax:complete', () => { closeSearch(); bindSearch(); localSearch.highlightSearchWords(document.getElementById('article-container')) })
+  if (config.preload) loadIndex()
 })
